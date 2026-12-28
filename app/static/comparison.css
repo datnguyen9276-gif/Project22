@@ -1,0 +1,100 @@
+/* Màn hình đối chứng dùng chung bảng màu và kiểu chữ của Segma. */
+.top{gap:clamp(20px,3.6vw,56px)}
+.top nav{gap:clamp(18px,2.2vw,32px)}
+.compare-link,.study-links a{font-weight:600}
+.compare-link:hover,.study-links a:hover{text-decoration:underline;text-underline-offset:4px}
+body[data-page="doi-chung"] .page-head .switch{flex-shrink:0}
+body[data-page="doi-chung"] .page-head p{max-width:730px}
+.study-links,.keys,.compare-intro,.highlight-choice,.gradient-key{display:flex;align-items:center;gap:12px}
+.study-links{padding:15px 0;gap:10px 30px;flex-wrap:wrap;font-size:13px}
+.study .card-head{margin-bottom:15px}
+.study .tablebox{margin-bottom:12px}
+.study .pair-size{display:inline-grid;grid-template-columns:29px 106px 29px;gap:6px;align-items:center}
+.pair-size .stack{margin:0;gap:2px;height:10px}
+.pair-size b:last-child{text-align:left}
+.best{color:#005649!important;font-weight:600;background:#d9ebe0;padding:3px 6px;border-radius:2px}
+.keys,.compare-intro{justify-content:space-between;flex-wrap:wrap}
+.keys .sub,.keys .legend{font-size:12px}
+.study-help{margin-top:16px;border-left:3px solid #c1d1c5;padding:5px 15px}
+.study-help summary{font-size:13px;color:var(--accent);font-weight:600;cursor:pointer}
+.study-help p{font-size:13px;margin-top:9px}
+.compare-intro{gap:12px;margin-bottom:26px}
+.compare-intro p{margin-top:7px;font-size:14px}
+.compare-intro .kicker{margin-bottom:5px}
+.highlight-choice{font-size:13px;font-weight:600;gap:7px;cursor:pointer}
+.highlight-choice input{width:18px;height:18px;accent-color:var(--accent)}
+.multi-map,.methods{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(17px,2.2vw,32px);margin:18px 0 22px}
+.multi-map>div{min-width:0;text-align:center}
+.multi-map svg{max-width:425px;margin:6px auto}
+.multi-map .agree{opacity:.76}
+.multi-map .discord{opacity:1}
+.multi-map.isolated .agree{opacity:.095}
+.diff-ring{display:inline-block;width:13px;height:13px;border-radius:50%;margin-right:7px;border:1.5px solid var(--ink)}
+.study .mapkey{margin:14px 0}
+.methods h3{margin-bottom:8px}
+.methods p{font-size:13px}
+#diff-list table{max-width:730px}
+#robustness .methods,.comparison-notes .methods{margin-top:26px}
+.ward-frame{overflow:auto;max-width:965px;margin:20px auto}
+.ward-frame svg{min-width:560px;font-size:14px}
+#ward .sub{text-align:center;margin-top:12px}
+.corr-view{display:grid;grid-template-columns:minmax(390px,1.3fr) minmax(240px,1fr);gap:5%;margin:20px 0}
+.corr-grid{display:grid;grid-template-columns:1.1fr repeat(6,minmax(0,1fr));gap:3px;align-items:center;font-size:12px;text-align:center}
+.corr-grid .side-label{text-align:left}
+.corr-grid>span{font-size:11px;font-weight:500;line-height:1.35;min-height:30px;display:flex;align-items:center;justify-content:center}
+.corr-grid .side-label{justify-content:start}
+.corr-value{min-height:clamp(40px,4.2vw,57px);font-size:14px;font-weight:600;border-radius:2px;line-height:1.2}
+.corr-value[aria-pressed=true],.corr-value:hover{box-shadow:inset 0 0 0 2px var(--ink),inset 0 0 0 4px var(--paper)}
+.gradient-key{width:72%;margin:14px 0 0 auto;justify-content:center;font-size:12px}
+.gradient-key i{height:8px;background:linear-gradient(90deg,#b44717,#f2efe4,#09695e);flex:1}
+.read-corr{align-self:center}
+.read-corr strong{display:block;font:700 34px var(--serif);color:var(--accent);margin:8px 0}
+.read-corr p{margin:10px 0}
+@media(max-width:1170px){
+ .top .health{display:none}
+ .top nav{gap:17px}
+ .top{gap:26px}
+}
+@media(min-width:881px) and (max-width:1000px){
+ .top .tools span{display:none}
+ .top nav{font-size:13px;gap:14px}
+ .top{gap:20px}
+}
+@media(max-width:880px){
+ .top{gap:0}.top .health{display:flex}.top nav{gap:10px}
+ .corr-view{grid-template-columns:minmax(0,1fr);gap:20px}
+ .corr-value{min-height:48px}
+ .methods{grid-template-columns:1fr}
+ .multi-map .graph{font-size:15px}
+}
+@media(max-width:700px){
+ .top nav{gap:6px;font-size:12px}
+ .multi-map{grid-template-columns:1fr;gap:24px}
+ .multi-map .graph{font-size:13px}
+ .study-links{gap:8px 15px;font-size:12px}
+ .study th,.study td{padding:9px}
+ .corr-grid{gap:2px}
+ .corr-value{font-size:11px;min-height:40px}
+ .corr-grid>span{font-size:10px}
+ .study .tablebox{padding-bottom:4px}
+ .study .ward-frame:before{content:"Cuộn ngang để xem toàn bộ cây";display:block;font-size:12px;color:var(--muted);margin-bottom:8px}
+}
+@media(max-width:470px){
+ .top nav{font-size:11px;gap:5px}
+ .top nav a{padding-inline:0}
+ .keys{gap:6px}
+ .keys .sub{line-height:2.1}
+ .corr-value{font-size:10px;min-height:38px}
+ .corr-grid>span{font-size:9px}
+}
+@media(max-width:360px){.top nav{font-size:10px;gap:3px}.corr-value{font-size:9px}}
+
+.best{white-space:nowrap}
+@media(max-width:619px){
+ #scores table{table-layout:fixed}
+ #scores th:first-child,#scores td:first-child{width:31%;white-space:normal;overflow-wrap:anywhere}
+ #scores th,#scores td{font-size:11px;white-space:nowrap;padding:9px 4px}
+ #scores .best{padding:2px}
+ #robustness .tablebox:before{content:"Cuộn ngang để xem khoảng ARI";display:block;margin:6px 0;color:var(--muted);font-size:12px}
+}
+@media(max-width:360px){#scores th,#scores td{font-size:10px;padding:8px 3px}}

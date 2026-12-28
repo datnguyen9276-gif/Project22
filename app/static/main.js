@@ -27,7 +27,7 @@ const paths={
  spark:'M12 3l2.4 6.6L21 12l-6.6 2.4L12 21l-2.4-6.6L3 12l6.6-2.4Z'
 };
 const icon=(id,size=18)=>`<svg aria-hidden="true" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="${paths[id]}"/></svg>`;
-const menu=[['tong-quan','Tổng quan','home'],['phan-tich','Phân tích khách','person'],['phan-khuc','So sánh cụm','layers'],['danh-gia','Đánh giá mô hình','chart']];
+const menu=[['tong-quan','Tổng quan','home'],['phan-tich','Phân tích khách','person'],['phan-khuc','So sánh cụm','layers'],['danh-gia','Đánh giá mô hình','chart'],['doi-chung','Đối chứng','graph']];
 const groups=['Đồ tươi','Sữa','Tạp hóa','Đông lạnh','Tẩy rửa và giấy','Đặc sản'];
 const sets={all:'Tất cả khách hàng',train:'Huấn luyện',validation:'Xác thực',test:'Kiểm thử'};
 const sampleNames={tap_hoa:'Tạp hóa và sữa',do_tuoi:'Đồ tươi và đông lạnh',gan_ranh_gioi:'Gần ranh giới',xa_tam:'Xa tâm cụm'};
@@ -55,7 +55,7 @@ function openBox(title,body,wide=false){
 function guide(){
     openBox('Hướng dẫn sử dụng',`<div class="guide">
     <p>Segma phân nhóm khách hàng bán sỉ theo số tiền đã chi trong một năm. Chọn mục bạn muốn xem.</p>
-    ${menu.map(([url,title,ic],i)=>`<a href="#${url}">${icon(ic,21)}<div><strong>${title}</strong><p>${['Chọn tập dữ liệu để xem vị trí khách và tỷ lệ từng cụm.','Nhập sáu khoản chi hoặc dùng mẫu. Đọc kết quả cùng các cảnh báo.','Đổi K từ 2 đến 8 và so sánh hồ sơ các cụm trên tập huấn luyện.','Xem Elbow, Silhouette, độ ổn định và kết quả kiểm thử.'][i]}</p></div>${icon('next')}</a>`).join('')}
+    ${menu.map(([url,title,ic],i)=>`<a href="#${url}">${icon(ic,21)}<div><strong>${title}</strong><p>${['Chọn tập dữ liệu để xem vị trí khách và tỷ lệ từng cụm.','Nhập sáu khoản chi hoặc dùng mẫu. Đọc kết quả cùng các cảnh báo.','Đổi K từ 2 đến 8 và so sánh hồ sơ các cụm trên tập huấn luyện.','Xem Elbow, Silhouette, độ ổn định và kết quả kiểm thử.','Đối chiếu K-Means, Ward và GMM, xem độ ổn định, cây phân cụm và ma trận tương quan.'][i]}</p></div>${icon('next')}</a>`).join('')}
     ${notice('Mỗi khoản dùng đơn vị tiền tệ quy ước (m.u.) của bộ dữ liệu UCI. Đây không phải số tiền tính bằng đồng Việt Nam.')}</div>`);
 }
 function dashboard(){
@@ -104,7 +104,7 @@ function evaluation(){
     const get=key=>vals.map(r=>r[key]);
     const line=(title,desc,series,labels,d,cs)=>`<section class="card linechart">${head(title,desc)}${curve(series,labels,d,cs)}</section>`;
     const setting=select('init',Object.fromEntries([1,10,20].map(i=>[i,'n_init = '+i])),nInit,'Số lần khởi tạo');
-    main.innerHTML=heading('Đánh giá mô hình','Đối chiếu kết quả chọn K trên tập xác thực với lần kiểm thử cuối.',
+    main.innerHTML=heading('Đánh giá mô hình','Đối chiếu kết quả chọn K với lần kiểm thử cuối. <a class="compare-link" href="#doi-chung">So sánh với Ward và GMM →</a>',
          btn('Thẻ mô hình','id="model-card"','book','secondary'))+
         metrics([['Lượt thử chọn K',db.metrics.length*10,'graph','violet'],['Seed mỗi cấu hình',10,'layers','blue'],['Silhouette kiểm thử',fmt(t.comparisons[2].silhouette_common,4),'chart','mint'],['Khách kiểm thử',t.samples,'users','amber']])
         +`<section class="card controls"><div><b>Thí nghiệm chọn K</b>${setting}</div><span class="sub">Trung bình 10 seed · 45 cặp seed cho mỗi cấu hình</span></section>
@@ -149,7 +149,7 @@ function render(){
     if(modal.open)modal.close();
     document.title=menu[current][1]+' · Segma';
     $('#nav').innerHTML=menu.map(([link,name,ic],index)=>`<a href="#${link}" ${index===current?'aria-current="page"':''}>${icon(ic)}${name}</a>`).join('');
-    [overview,analysisPage,dashboard,evaluation][current]();
+    [overview,analysisPage,dashboard,evaluation,comparisonPage][current]();
 }
 async function api(url,opts={}){
     let res;

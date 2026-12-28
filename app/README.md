@@ -57,3 +57,9 @@ Trường `calculation` chứa log_value, mean, std, standardized, centers và s
 Ví dụ khi Milk âm, phản hồi 422 là `{"detail":[{"field":"Milk","message":"Chi tiêu không thể âm."}]}`.
 
 Ứng dụng đọc mô hình khi khởi động, không ghi dữ liệu khách xuống đĩa. Tệp Joblib chỉ nên nạp từ bản phát hành tin cậy. Nếu thiếu tệp hoặc sai checksum, máy chủ dừng khi khởi động để tránh trả kết quả sai.
+
+## Màn hình Đối chứng
+
+Trên trang chính, chọn **Đối chứng** hoặc mở `/#doi-chung`. Trang dùng `/static/comparison.json` được tính trước bởi `python -m src.comparison`, kiểm tra phiên bản mô hình với dữ liệu của `/api/dashboard`. Chạy lệnh bằng môi trường đầy đủ trong requirements.txt nếu cần tái tạo hình và các bảng. Chạy web thông thường chỉ cần requirements-web.txt.
+
+Đối chứng chỉ dùng hai tập Train và Validation. Chuyển tập ở đầu trang để đổi bảng điểm, quy mô, danh sách khách và ba hình chiếu. Cây Ward và tương quan dùng riêng Train. Độ ổn định được đo trên Validation. Cả hai phương pháp Ward và GMM chỉ dùng cho phân tích ngoại tuyến. API `POST /api/segment` vẫn gán khách bằng K-Means K = 2.
