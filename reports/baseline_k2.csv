@@ -1,0 +1,3 @@
+﻿mode,k,n_init,seed,inertia_train,iterations,sil_val,sil_ref,train_min,val_min,val_clusters,val_sizes
+raw,2,auto,42,85516260222.30264,7,0.553612188996593,0.10093255915047415,59,10,2,56|10
+log_scale,2,auto,42,1273.432795446916,7,0.2835966722466283,0.2835966722466283,128,28,2,38|28
