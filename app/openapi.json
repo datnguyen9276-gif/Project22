@@ -90,10 +90,84 @@
           }
         }
       }
+    },
+    "/api/dashboard": {
+      "get": {
+        "summary": "Dashboard",
+        "description": "Kết quả tính sẵn. Thay đổi K trên giao diện không thay đổi Pipeline gán khách.",
+        "operationId": "dashboard_api_dashboard_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response"
+          }
+        }
+      }
     }
   },
   "components": {
     "schemas": {
+      "Calculation": {
+        "properties": {
+          "log_value": {
+            "items": {
+              "type": "number"
+            },
+            "type": "array",
+            "title": "Log Value"
+          },
+          "mean": {
+            "items": {
+              "type": "number"
+            },
+            "type": "array",
+            "title": "Mean"
+          },
+          "std": {
+            "items": {
+              "type": "number"
+            },
+            "type": "array",
+            "title": "Std"
+          },
+          "standardized": {
+            "items": {
+              "type": "number"
+            },
+            "type": "array",
+            "title": "Standardized"
+          },
+          "centers": {
+            "items": {
+              "items": {
+                "type": "number"
+              },
+              "type": "array"
+            },
+            "type": "array",
+            "title": "Centers"
+          },
+          "squared_terms": {
+            "items": {
+              "items": {
+                "type": "number"
+              },
+              "type": "array"
+            },
+            "type": "array",
+            "title": "Squared Terms"
+          }
+        },
+        "type": "object",
+        "required": [
+          "log_value",
+          "mean",
+          "std",
+          "standardized",
+          "centers",
+          "squared_terms"
+        ],
+        "title": "Calculation"
+      },
       "Invalid": {
         "properties": {
           "detail": {
@@ -182,6 +256,13 @@
       },
       "Response": {
         "properties": {
+          "status": {
+            "type": "string",
+            "title": "Status"
+          },
+          "calculation": {
+            "$ref": "#/components/schemas/Calculation"
+          },
           "version": {
             "type": "string",
             "title": "Version"
@@ -234,10 +315,19 @@
           "unit": {
             "type": "string",
             "title": "Unit"
+          },
+          "pca": {
+            "items": {
+              "type": "number"
+            },
+            "type": "array",
+            "title": "Pca"
           }
         },
         "type": "object",
         "required": [
+          "status",
+          "calculation",
           "version",
           "cluster",
           "name",
@@ -249,7 +339,8 @@
           "outside_train",
           "warnings",
           "profile",
-          "unit"
+          "unit",
+          "pca"
         ],
         "title": "Response"
       },

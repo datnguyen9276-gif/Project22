@@ -8,7 +8,14 @@ from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 from src.segment import read_bundle, segment
-from src.data import FEATURES
+from src.data import FEATURES, ROOT
+from fastapi.responses import FileResponse
+from fastapi.staticfiles import StaticFiles
+from src.segment import FILE, digest
+import json
+
+STATIC = ROOT / "app" / "static"
+SNAPSHOT = ROOT / "app" / "dashboard.json"
 
 Money = Annotated[float, Field(strict=True, ge=0, allow_inf_nan=False, description="Chi tiêu năm (m.u.)")]
 SAMPLE = dict(Fresh=5300, Milk=7800, Grocery=12000, Frozen=1000, Detergents_Paper=4800, Delicassen=1400)
@@ -40,7 +47,18 @@ class Profile(BaseModel):
     interpretation: str
 
 
+class Calculation(BaseModel):
+    log_value: list[float]
+    mean: list[float]
+    std: list[float]
+    standardized: list[float]
+    centers: list[list[float]]
+    squared_terms: list[list[float]]
+
+
 class Response(BaseModel):
+    status: str
+    calculation: Calculation
     version: str
     cluster: int
     name: str
@@ -53,6 +71,7 @@ class Response(BaseModel):
     warnings: list[str]
     profile: Profile
     unit: str
+    pca: list[float]
 
 
 class Issue(BaseModel):
@@ -70,6 +89,8 @@ async def lifespan(app):
         app.state.model = read_bundle()
     except Exception as exc:
         raise RuntimeError("Không nạp được models/segment.joblib. Kiểm tra gói dự án và phiên bản thư viện.") from exc
+    app.state.snapshot_ok = SNAPSHOT.is_file() and json.loads(
+        SNAPSHOT.read_text(encoding="utf-8"))["model_sha"] == digest(FILE)
     yield
 
 
@@ -119,3 +140,18 @@ def metadata(request: Request):
 def predict(data: Spending, request: Request):
     """Gán một khách theo tâm gần nhất. Không huấn luyện lại hoặc ghi dữ liệu khách."""
     return segment(request.app.state.model, data.model_dump())
+
+app.mount("/static", StaticFiles(directory=STATIC), name="static")
+
+
+@app.get("/", include_in_schema=False)
+def home():
+    return FileResponse(STATIC / "index.html", headers={"Cache-Control":"no-cache"})
+
+
+@app.get("/api/dashboard", response_class=FileResponse)
+def dashboard(request: Request):
+    """Kết quả tính sẵn. Thay đổi K trên giao diện không thay đổi Pipeline gán khách."""
+    if not request.app.state.snapshot_ok:
+        return JSONResponse(status_code=503,content={"detail":"Dữ liệu biểu đồ khác phiên bản mô hình. Kiểm tra các tệp trong gói."})
+    return FileResponse(SNAPSHOT,media_type="application/json",headers={"Cache-Control":"no-cache"})

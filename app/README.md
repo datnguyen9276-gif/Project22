@@ -4,6 +4,8 @@ Từ thư mục Project22 chạy `python -m uvicorn app.main:app --host 127.0.0.
 
 | Phương thức | Đường dẫn | Mục đích |
 |---|---|---|
+| GET | / | Trang tổng quan của Segma |
+| GET | /api/dashboard | Kết quả PCA theo từng tập, hồ sơ K từ 2 đến 8 và thí nghiệm lưu sẵn |
 | GET | /health | Kiểm tra máy chủ và phiên bản |
 | GET | /api/model | Cấu hình, miền Train, ngưỡng, hồ sơ các cụm |
 | POST | /api/segment | Nhận JSON của một khách và trả kết quả |
@@ -30,13 +32,19 @@ Invoke-RestMethod -Uri http://127.0.0.1:8000/api/segment -Method Post -ContentTy
 
 Mỗi khoản là số hữu hạn, không âm, cùng đơn vị m.u. trên một năm. Cần ít nhất một khoản dương để có cơ cấu chi tiêu. Không gửi Channel, Region, ID hay chuỗi biểu diễn số. Giữ đúng chính tả Delicassen theo tệp gốc. Giới hạn min–max thực nghiệm xem qua /api/model. Giá trị hợp lệ nằm ngoài khoảng Train sẽ có cảnh báo, không bị thay bằng số khác.
 
+Trên giao diện, 4.800,50 là bốn nghìn tám trăm phẩy năm. Gửi trực tiếp qua API phải dùng số JSON 4800.50. Dấu chấm trong số JSON là dấu thập phân.
+
 ### Ví dụ kết quả rút gọn
 
 ```json
-{"cluster":0,"name":"Tạp hóa và sữa","distance":0.304103,"second_distance":2.735285,"relative_gap":0.888822,"near_boundary":false,"far_from_center":false,"outside_train":[],"warnings":[]}
+{"status":"typical","cluster":0,"name":"Tạp hóa và sữa","distance":0.304103,"second_distance":2.735285,"relative_gap":0.888822,"near_boundary":false,"far_from_center":false,"outside_train":[],"warnings":[]}
 ```
 
-Xem app/response.json để thấy phản hồi đầy đủ gồm phiên bản, đơn vị và profile. Trường profile.median chứa trung vị sáu khoản trên thang gốc của các khách Train thuộc cụm. profile.channel_counts và region_counts mô tả số khách theo mã trong data/README.md. distance và second_distance là khoảng cách Euclid sau log1p và chuẩn hóa, không tính bằng tiền. relative_gap là chênh lệch chia cho khoảng cách thứ hai, không phải độ tin cậy.
+Trường pca gồm hai tọa độ trình bày trên bản đồ, tính sau khi gán cụm. Xem app/response.json để thấy phản hồi đầy đủ gồm phiên bản, đơn vị và profile. Trường profile.median chứa trung vị sáu khoản trên thang gốc của các khách Train thuộc cụm. profile.channel_counts và region_counts mô tả số khách theo mã trong data/README.md. distance và second_distance là khoảng cách Euclid sau log1p và chuẩn hóa, không tính bằng tiền. relative_gap là chênh lệch chia cho khoảng cách thứ hai, không phải độ tin cậy.
+
+Trường `status` nhận `typical` với khách thông thường, `boundary` nếu chênh lệch tương đối không quá 10%, hoặc `review` nếu ngoài miền huấn luyện hay xa hơn phân vị 95% của khoảng cách trong cụm. Khi cùng có nhiều dấu hiệu, `review` được ưu tiên. Xem thêm các cờ và `warnings` để biết từng nguyên nhân.
+
+Trường `calculation` chứa log_value, mean, std, standardized, centers và squared_terms, theo thứ tự sáu đặc trưng của /api/model. Mỗi hàng trong centers và squared_terms tương ứng một mã cụm. Lấy căn của tổng một hàng squared_terms để kiểm tra khoảng cách tới tâm đó.
 
 | HTTP | Khi nào xảy ra |
 |---|---|

@@ -61,7 +61,24 @@ def segment(bundle, values):
         alerts.append("Khoảng cách tới hai tâm gần bằng nhau. Cần đối chiếu cả hai hồ sơ.")
     if row.far:
         alerts.append("Xa tâm hơn ngưỡng 95% của cụm trên Train. Hồ sơ có thể ít đại diện.")
-    return dict(version=bundle["config"]["version"], cluster=cid, name=profile["name"],
+    pipe = bundle["pipeline"]
+    scaler = pipe["scale"]
+    z = pipe[:-1].transform(x)
+    centers = pipe["km"].cluster_centers_
+    coords = bundle["pca"].transform(z)[0]
+    # Đây là các giá trị thật của Pipeline, không tính khoảng cách trên hình PCA.
+    steps = dict(log_value=np.log1p(x.to_numpy()[0]).tolist(),
+                 mean=scaler.mean_.tolist(), std=scaler.scale_.tolist(),
+                 standardized=z[0].tolist(), centers=centers.tolist(),
+                 squared_terms=np.square(z[0]-centers).tolist())
+    status = "review" if row.far or row.outside else ("boundary" if row.near else "typical")
+    if status!="typical":
+        profile = {**profile, "interpretation": (
+            "Hồ sơ bất thường. Chỉ tham khảo tâm gần nhất và kiểm tra lại số liệu trước khi tư vấn."
+            if status=="review" else "Hai tâm gần như cách đều khách. Hãy đối chiếu cả hai hồ sơ trước khi tư vấn.")}
+    if row.near and status=="review":
+        profile["interpretation"] += " Hồ sơ cũng gần ranh giới hai nhóm."
+    return dict(status=status, calculation=steps, pca=coords.round(6).tolist(), version=bundle["config"]["version"], cluster=cid, name=profile["name"],
                 distance=round(float(row.distance), 6), second_distance=round(float(row.second), 6),
                 relative_gap=round(float(row.gap), 6), near_boundary=bool(row.near),
                 far_from_center=bool(row.far), outside_train=row.outside.split(",") if row.outside else [],
