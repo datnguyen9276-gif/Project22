@@ -1,0 +1,11 @@
+{
+  "version": "1.0.0",
+  "mode": "log_scale",
+  "k": 2,
+  "n_init": 20,
+  "seed": 42,
+  "split_seed": 42,
+  "near_gap": 0.10,
+  "far_quantile": 0.95,
+  "features": ["Fresh", "Milk", "Grocery", "Frozen", "Detergents_Paper", "Delicassen"]
+}

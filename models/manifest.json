@@ -1,0 +1,103 @@
+{
+  "sha256": "ae1f78d5e4df911ec4a6de1d8aedef6b56dfa9b4da45a4350b7a95935c89ff55",
+  "dataset_sha256": "c3d018c643565b85cee733c4a2ac76dd76e080e857cb23f0ccfcc2e15a6c17ef",
+  "python": "3.13.9",
+  "sklearn": "1.7.2",
+  "train_size": 308,
+  "profiles": {
+    "0": {
+      "name": "Tạp hóa và sữa",
+      "count": 130,
+      "median": {
+        "Fresh": 5463.5,
+        "Milk": 7812.0,
+        "Grocery": 12007.5,
+        "Frozen": 1067.5,
+        "Detergents_Paper": 4819.5,
+        "Delicassen": 1432.0
+      },
+      "channel_counts": {
+        "1": 33,
+        "2": 97
+      },
+      "region_counts": {
+        "1": 24,
+        "2": 14,
+        "3": 92
+      },
+      "far_threshold": 4.12040515522799,
+      "interpretation": "Ưu tiên khảo sát nhu cầu bổ sung tạp hóa, sữa và vật tư vệ sinh."
+    },
+    "1": {
+      "name": "Thực phẩm tươi và đông lạnh",
+      "count": 178,
+      "median": {
+        "Fresh": 9784.5,
+        "Milk": 1884.5,
+        "Grocery": 2405.5,
+        "Frozen": 2203.0,
+        "Detergents_Paper": 331.0,
+        "Delicassen": 713.5
+      },
+      "channel_counts": {
+        "1": 171,
+        "2": 7
+      },
+      "region_counts": {
+        "1": 41,
+        "2": 24,
+        "3": 113
+      },
+      "far_threshold": 3.3071640759778345,
+      "interpretation": "Ưu tiên khảo sát lịch giao thực phẩm tươi và nhu cầu bảo quản lạnh."
+    }
+  },
+  "ranges": {
+    "Fresh": [
+      3,
+      76237
+    ],
+    "Milk": [
+      112,
+      73498
+    ],
+    "Grocery": [
+      223,
+      92780
+    ],
+    "Frozen": [
+      25,
+      60869
+    ],
+    "Detergents_Paper": [
+      3,
+      40827
+    ],
+    "Delicassen": [
+      3,
+      47943
+    ]
+  },
+  "pca_variance": [
+    0.43474305843046535,
+    0.27056043815053976
+  ],
+  "config": {
+    "version": "1.0.0",
+    "mode": "log_scale",
+    "k": 2,
+    "n_init": 20,
+    "seed": 42,
+    "split_seed": 42,
+    "near_gap": 0.1,
+    "far_quantile": 0.95,
+    "features": [
+      "Fresh",
+      "Milk",
+      "Grocery",
+      "Frozen",
+      "Detergents_Paper",
+      "Delicassen"
+    ]
+  }
+}
