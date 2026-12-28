@@ -2,4 +2,3 @@
 data/raw/*.csv -text
 *.png binary
 *.ipynb text eol=lf
-*.joblib binary
