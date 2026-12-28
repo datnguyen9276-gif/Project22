@@ -1,0 +1,36 @@
+{
+  "version": "1.0.0",
+  "cluster": 0,
+  "name": "Tạp hóa và sữa",
+  "distance": 0.304103,
+  "second_distance": 2.735285,
+  "relative_gap": 0.888822,
+  "near_boundary": false,
+  "far_from_center": false,
+  "outside_train": [],
+  "warnings": [],
+  "profile": {
+    "name": "Tạp hóa và sữa",
+    "count": 130,
+    "median": {
+      "Fresh": 5463.5,
+      "Milk": 7812.0,
+      "Grocery": 12007.5,
+      "Frozen": 1067.5,
+      "Detergents_Paper": 4819.5,
+      "Delicassen": 1432.0
+    },
+    "channel_counts": {
+      "1": 33,
+      "2": 97
+    },
+    "region_counts": {
+      "1": 24,
+      "2": 14,
+      "3": 92
+    },
+    "far_threshold": 4.12040515522799,
+    "interpretation": "Ưu tiên khảo sát nhu cầu bổ sung tạp hóa, sữa và vật tư vệ sinh."
+  },
+  "unit": "m.u./năm"
+}

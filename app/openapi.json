@@ -1,0 +1,319 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Project 22 · Phân khúc khách hàng bán sỉ",
+    "description": "Gửi sáu khoản chi năm. Khoảng cách được đo sau log1p và chuẩn hóa.",
+    "version": "1.0.0"
+  },
+  "paths": {
+    "/health": {
+      "get": {
+        "summary": "Health",
+        "operationId": "health_health_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/model": {
+      "get": {
+        "summary": "Metadata",
+        "description": "Xem miền quan sát, ngưỡng và hồ sơ trên tập Train.",
+        "operationId": "metadata_api_model_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/segment": {
+      "post": {
+        "summary": "Predict",
+        "description": "Gán một khách theo tâm gần nhất. Không huấn luyện lại hoặc ghi dữ liệu khách.",
+        "operationId": "predict_api_segment_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Spending"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Response"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Invalid"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Content",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Invalid"
+                }
+              }
+            }
+          },
+          "415": {
+            "description": "Cần Content-Type application/json"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Invalid": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/Issue"
+            },
+            "type": "array",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "required": [
+          "detail"
+        ],
+        "title": "Invalid"
+      },
+      "Issue": {
+        "properties": {
+          "field": {
+            "type": "string",
+            "title": "Field"
+          },
+          "message": {
+            "type": "string",
+            "title": "Message"
+          }
+        },
+        "type": "object",
+        "required": [
+          "field",
+          "message"
+        ],
+        "title": "Issue"
+      },
+      "Profile": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "count": {
+            "type": "integer",
+            "title": "Count"
+          },
+          "median": {
+            "additionalProperties": {
+              "type": "number"
+            },
+            "type": "object",
+            "title": "Median"
+          },
+          "channel_counts": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "type": "object",
+            "title": "Channel Counts"
+          },
+          "region_counts": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "type": "object",
+            "title": "Region Counts"
+          },
+          "far_threshold": {
+            "type": "number",
+            "title": "Far Threshold"
+          },
+          "interpretation": {
+            "type": "string",
+            "title": "Interpretation"
+          }
+        },
+        "type": "object",
+        "required": [
+          "name",
+          "count",
+          "median",
+          "channel_counts",
+          "region_counts",
+          "far_threshold",
+          "interpretation"
+        ],
+        "title": "Profile"
+      },
+      "Response": {
+        "properties": {
+          "version": {
+            "type": "string",
+            "title": "Version"
+          },
+          "cluster": {
+            "type": "integer",
+            "title": "Cluster"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "distance": {
+            "type": "number",
+            "title": "Distance"
+          },
+          "second_distance": {
+            "type": "number",
+            "title": "Second Distance"
+          },
+          "relative_gap": {
+            "type": "number",
+            "title": "Relative Gap"
+          },
+          "near_boundary": {
+            "type": "boolean",
+            "title": "Near Boundary"
+          },
+          "far_from_center": {
+            "type": "boolean",
+            "title": "Far From Center"
+          },
+          "outside_train": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Outside Train"
+          },
+          "warnings": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Warnings"
+          },
+          "profile": {
+            "$ref": "#/components/schemas/Profile"
+          },
+          "unit": {
+            "type": "string",
+            "title": "Unit"
+          }
+        },
+        "type": "object",
+        "required": [
+          "version",
+          "cluster",
+          "name",
+          "distance",
+          "second_distance",
+          "relative_gap",
+          "near_boundary",
+          "far_from_center",
+          "outside_train",
+          "warnings",
+          "profile",
+          "unit"
+        ],
+        "title": "Response"
+      },
+      "Spending": {
+        "properties": {
+          "Fresh": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Fresh",
+            "description": "Chi tiêu năm (m.u.)"
+          },
+          "Milk": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Milk",
+            "description": "Chi tiêu năm (m.u.)"
+          },
+          "Grocery": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Grocery",
+            "description": "Chi tiêu năm (m.u.)"
+          },
+          "Frozen": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Frozen",
+            "description": "Chi tiêu năm (m.u.)"
+          },
+          "Detergents_Paper": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Detergents Paper",
+            "description": "Chi tiêu năm (m.u.)"
+          },
+          "Delicassen": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Delicassen",
+            "description": "Chi tiêu năm (m.u.)"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "Fresh",
+          "Milk",
+          "Grocery",
+          "Frozen",
+          "Detergents_Paper",
+          "Delicassen"
+        ],
+        "title": "Spending",
+        "examples": [
+          {
+            "Delicassen": 1400,
+            "Detergents_Paper": 4800,
+            "Fresh": 5300,
+            "Frozen": 1000,
+            "Grocery": 12000,
+            "Milk": 7800
+          }
+        ]
+      }
+    }
+  }
+}

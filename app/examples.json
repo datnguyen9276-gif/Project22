@@ -1,0 +1,34 @@
+{
+  "tap_hoa": {
+    "Fresh": 5300,
+    "Milk": 7800,
+    "Grocery": 12000,
+    "Frozen": 1000,
+    "Detergents_Paper": 4800,
+    "Delicassen": 1400
+  },
+  "do_tuoi": {
+    "Fresh": 9800,
+    "Milk": 1900,
+    "Grocery": 2400,
+    "Frozen": 2200,
+    "Detergents_Paper": 330,
+    "Delicassen": 710
+  },
+  "gan_ranh_gioi": {
+    "Fresh": 7200,
+    "Milk": 3800,
+    "Grocery": 5300,
+    "Frozen": 1500,
+    "Detergents_Paper": 1250,
+    "Delicassen": 1000
+  },
+  "xa_tam": {
+    "Fresh": 90000,
+    "Milk": 1,
+    "Grocery": 0,
+    "Frozen": 60000,
+    "Detergents_Paper": 5,
+    "Delicassen": 100
+  }
+}

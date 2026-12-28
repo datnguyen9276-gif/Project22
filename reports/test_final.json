@@ -1,0 +1,59 @@
+{
+  "model_sha256": "ae1f78d5e4df911ec4a6de1d8aedef6b56dfa9b4da45a4350b7a95935c89ff55",
+  "config": {
+    "version": "1.0.0",
+    "mode": "log_scale",
+    "k": 2,
+    "n_init": 20,
+    "seed": 42,
+    "split_seed": 42,
+    "near_gap": 0.1,
+    "far_quantile": 0.95,
+    "features": [
+      "Fresh",
+      "Milk",
+      "Grocery",
+      "Frozen",
+      "Detergents_Paper",
+      "Delicassen"
+    ]
+  },
+  "samples": 66,
+  "comparisons": [
+    {
+      "model": "baseline_raw",
+      "silhouette_common": 0.06038170599772628,
+      "silhouette_native": 0.48411309403060404,
+      "sum_squared_distance_native": 10673593272.59792,
+      "sizes": [
+        57,
+        9
+      ]
+    },
+    {
+      "model": "baseline_log",
+      "silhouette_common": 0.26712582442804966,
+      "silhouette_native": 0.26712582442804966,
+      "sum_squared_distance_native": 317.4734418696274,
+      "sizes": [
+        41,
+        25
+      ]
+    },
+    {
+      "model": "final",
+      "silhouette_common": 0.26712582442804966,
+      "silhouette_native": 0.26712582442804966,
+      "sum_squared_distance_native": 317.50922533806204,
+      "sizes": [
+        25,
+        41
+      ]
+    }
+  ],
+  "near": 5,
+  "far": 3,
+  "negative": 2,
+  "outside": 2,
+  "mean_distance": 1.9059981092533271
+}
